@@ -164,8 +164,8 @@ COMMIT;
 
 SELECT a.*, d.full_name AS doctor, d.room_number, s.name AS specialty
 FROM appointments a
-JOIN patients p    ON p.patient_id = a.patient_id
-JOIN doctors d     ON d.doctor_id = a.doctor_id
+JOIN patients p ON p.patient_id = a.patient_id
+JOIN doctors d ON d.doctor_id = a.doctor_id
 JOIN specialties s ON s.specialty_id = d.specialty_id
 WHERE p.phone = '01099998888'
 ORDER BY a.appointment_date DESC, a.time_slot DESC;
@@ -181,8 +181,8 @@ AND patient_id IN (SELECT patient_id FROM patients WHERE phone = '01099998888');
 
 SELECT a.*, p.full_name AS patient, p.phone, d.full_name AS doctor, s.name AS specialty, m.record_id
 FROM appointments a
-JOIN patients p    ON p.patient_id = a.patient_id
-JOIN doctors d     ON d.doctor_id = a.doctor_id
+JOIN patients p ON p.patient_id = a.patient_id
+JOIN doctors d ON d.doctor_id = a.doctor_id
 JOIN specialties s ON s.specialty_id = d.specialty_id
 LEFT JOIN medical_records m ON m.appointment_id = a.appointment_id
 ORDER BY a.appointment_date DESC, a.time_slot;
