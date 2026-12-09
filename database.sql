@@ -2,13 +2,15 @@
 DROP TABLE IF EXISTS medical_records, appointments, doctor_schedules, patients, doctors, specialties;
 
 
-CREATE TABLE specialties (
+CREATE TABLE specialties 
+(
   specialty_id INT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
   name VARCHAR(100) NOT NULL UNIQUE,
   description TEXT
 );
 
-CREATE TABLE doctors (
+CREATE TABLE doctors 
+(
   doctor_id INT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
   specialty_id INT NOT NULL,
   full_name VARCHAR(120) NOT NULL,
@@ -18,7 +20,8 @@ CREATE TABLE doctors (
   CONSTRAINT chk_fee CHECK (consultation_fee >= 0)
 );
 
-CREATE TABLE doctor_schedules (
+CREATE TABLE doctor_schedules 
+  (
   schedule_id INT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
   doctor_id INT NOT NULL,
   day_of_week VARCHAR(10) NOT NULL,
@@ -31,14 +34,16 @@ CREATE TABLE doctor_schedules (
   CONSTRAINT chk_time CHECK (end_time > start_time)
 );
 
-CREATE TABLE patients (
+CREATE TABLE patients 
+(
   patient_id INT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
   full_name VARCHAR(120) NOT NULL,
   phone VARCHAR(20)  NOT NULL UNIQUE,
   email VARCHAR(120) 
 );
 
-CREATE TABLE appointments (
+CREATE TABLE appointments 
+(
   appointment_id INT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
   patient_id INT NOT NULL,
   doctor_id INT NOT NULL,
@@ -54,7 +59,8 @@ CREATE TABLE appointments (
 );
 
 
-CREATE TABLE medical_records (
+CREATE TABLE medical_records 
+(
   record_id INT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
   appointment_id INT NOT NULL UNIQUE,
   diagnosis TEXT,
@@ -139,19 +145,19 @@ WHERE doctor_id = 1 AND appointment_date = '2026-12-12' AND status <> 'Cancelled
 BEGIN;
 
 
-  SELECT patient_id FROM patients WHERE phone = '01099998888';
+SELECT patient_id FROM patients WHERE phone = '01099998888';
 
 
-  INSERT INTO patients (full_name, phone, email) VALUES ('Nour Adel', '01099998888', 'nour@example.com');
+INSERT INTO patients (full_name, phone, email) VALUES ('Nour Adel', '01099998888', 'nour@example.com');
 
 
 
-  DELETE FROM appointments
-  WHERE doctor_id = 1 AND appointment_date = '2026-12-12' AND time_slot = '11:00' AND status = 'Cancelled';
+DELETE FROM appointments
+WHERE doctor_id = 1 AND appointment_date = '2026-12-12' AND time_slot = '11:00' AND status = 'Cancelled';
 
 
-  INSERT INTO appointments (patient_id, doctor_id, appointment_date, time_slot, status)
-  VALUES ((SELECT patient_id FROM patients WHERE phone = '01099998888'), 1, '2026-12-12', '11:00', 'Booked');
+INSERT INTO appointments (patient_id, doctor_id, appointment_date, time_slot, status)
+VALUES ((SELECT patient_id FROM patients WHERE phone = '01099998888'), 1, '2026-12-12', '11:00', 'Booked');
 
 COMMIT;
 
@@ -168,8 +174,8 @@ ORDER BY a.appointment_date DESC, a.time_slot DESC;
 UPDATE appointments
 SET status = 'Cancelled'
 WHERE appointment_id = 4
-  AND status = 'Booked'
-  AND patient_id IN (SELECT patient_id FROM patients WHERE phone = '01099998888');
+AND status = 'Booked'
+AND patient_id IN (SELECT patient_id FROM patients WHERE phone = '01099998888');
 
 
 
@@ -205,8 +211,8 @@ WHERE appointment_id = 4;
 
 
 SELECT s.name,
-       COUNT(a.appointment_id) AS visits,
-       SUM(d.consultation_fee) AS revenue
+COUNT(a.appointment_id) AS visits,
+SUM(d.consultation_fee) AS revenue
 FROM specialties s
 LEFT JOIN doctors d ON d.specialty_id = s.specialty_id
 LEFT JOIN appointments a ON a.doctor_id = d.doctor_id AND a.status = 'Completed'
