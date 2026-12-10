@@ -1,14 +1,15 @@
-
 DROP TABLE IF EXISTS medical_records, appointments, doctor_schedules, patients, doctors, specialties;
 
 
-CREATE TABLE specialties (
+CREATE TABLE specialties 
+(
   specialty_id INT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
   name VARCHAR(100) NOT NULL UNIQUE,
   description TEXT
 );
 
-CREATE TABLE doctors (
+CREATE TABLE doctors 
+(
   doctor_id INT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
   specialty_id INT NOT NULL,
   full_name VARCHAR(120) NOT NULL,
@@ -18,7 +19,8 @@ CREATE TABLE doctors (
   CONSTRAINT chk_fee CHECK (consultation_fee >= 0)
 );
 
-CREATE TABLE doctor_schedules (
+CREATE TABLE doctor_schedules 
+  (
   schedule_id INT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
   doctor_id INT NOT NULL,
   day_of_week VARCHAR(10) NOT NULL,
@@ -31,14 +33,16 @@ CREATE TABLE doctor_schedules (
   CONSTRAINT chk_time CHECK (end_time > start_time)
 );
 
-CREATE TABLE patients (
+CREATE TABLE patients 
+(
   patient_id INT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
   full_name VARCHAR(120) NOT NULL,
   phone VARCHAR(20)  NOT NULL UNIQUE,
   email VARCHAR(120) 
 );
 
-CREATE TABLE appointments (
+CREATE TABLE appointments 
+(
   appointment_id INT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
   patient_id INT NOT NULL,
   doctor_id INT NOT NULL,
@@ -54,7 +58,8 @@ CREATE TABLE appointments (
 );
 
 
-CREATE TABLE medical_records (
+CREATE TABLE medical_records 
+(
   record_id INT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
   appointment_id INT NOT NULL UNIQUE,
   diagnosis TEXT,
@@ -88,7 +93,7 @@ INSERT INTO patients (full_name, phone, email) VALUES
  ('Mohamed Ibrahim','01088888888','mohamed@gmail.com'),
  ('Fatma Hassan','01099999999','fatma@gmail.com'),
  ('Youssef Khaled','01077777777',NULL),
- ('Adel Khaled','01066666666','hoda@gmail.com');
+ ('Adel Khaled','01066666666','adel@gmail.com');
 
 
 INSERT INTO appointments (patient_id, doctor_id, appointment_date, time_slot, status) VALUES
@@ -98,5 +103,4 @@ INSERT INTO appointments (patient_id, doctor_id, appointment_date, time_slot, st
 
 INSERT INTO medical_records (appointment_id, diagnosis, prescription) VALUES
 (1,'Knee joint inflammation','Painkiller + physiotherapy'),
-(2,'Lower back muscle strain','Muscle relaxant for one week');
-
+(2,'tooth decay','Painkiller + antibiotic');
