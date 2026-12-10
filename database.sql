@@ -94,7 +94,7 @@ INSERT INTO patients (full_name, phone, email) VALUES
  ('Mohamed Ibrahim','01088888888','mohamed@gmail.com'),
  ('Fatma Hassan','01099999999','fatma@gmail.com'),
  ('Youssef Khaled','01077777777',NULL),
- ('Adel Khaled','01066666666','hoda@gmail.com');
+ ('Adel Khaled','01066666666','adel@gmail.com');
 
 
 INSERT INTO appointments (patient_id, doctor_id, appointment_date, time_slot, status) VALUES
@@ -104,7 +104,7 @@ INSERT INTO appointments (patient_id, doctor_id, appointment_date, time_slot, st
 
 INSERT INTO medical_records (appointment_id, diagnosis, prescription) VALUES
 (1,'Knee joint inflammation','Painkiller + physiotherapy'),
-(2,'Lower back muscle strain','Muscle relaxant for one week');
+(2,'tooth decay','Painkiller + antibiotic');
 
 SELECT * FROM specialties ORDER BY name;
 
