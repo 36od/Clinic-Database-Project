@@ -139,7 +139,7 @@ SELECT * FROM doctor_schedules WHERE doctor_id = 1 AND day_of_week = 'Saturday';
 
 
 SELECT time_slot FROM appointments
-WHERE doctor_id = 1 AND appointment_date = '2026-12-12' AND status <> 'Cancelled';
+WHERE doctor_id = 1 AND appointment_date = '2026-11-28' AND status <> 'Cancelled';
 
 
 BEGIN;
@@ -153,7 +153,7 @@ INSERT INTO patients (full_name, phone, email) VALUES ('Nour Adel', '01099998888
 
 
 DELETE FROM appointments
-WHERE doctor_id = 1 AND appointment_date = '2026-12-12' AND time_slot = '11:00' AND status = 'Cancelled';
+WHERE doctor_id = 1 AND appointment_date = '2026-11-28' AND time_slot = '11:00' AND status = 'Cancelled';
 
 
 INSERT INTO appointments (patient_id, doctor_id, appointment_date, time_slot, status)
