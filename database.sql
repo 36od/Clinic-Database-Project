@@ -227,11 +227,11 @@ INSERT INTO specialties (name, description) VALUES ('Dermatology', 'Skin, hair a
 
 
 INSERT INTO doctors (specialty_id, full_name, consultation_fee, room_number)
-VALUES ((SELECT specialty_id FROM specialties WHERE name = 'Dermatology'), 'Dr. Laila Nabil', 180, '501');
+VALUES ((SELECT specialty_id FROM specialties WHERE name = 'Dermatology'), 'Laila', 180, '501');
 
 
 INSERT INTO doctor_schedules (doctor_id, day_of_week, start_time, end_time, slot_duration_minutes)
-VALUES ((SELECT doctor_id FROM doctors WHERE full_name = 'Dr. Laila Nabil'), 'Tuesday', '10:00', '14:00', 30);
+VALUES ((SELECT doctor_id FROM doctors WHERE full_name = 'Laila'), 'Tuesday', '10:00', '14:00', 30);
 
 
 SELECT * FROM specialties ORDER BY name;
